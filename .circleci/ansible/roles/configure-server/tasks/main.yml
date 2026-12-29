@@ -28,9 +28,9 @@
       global: yes
       production: yes
 
-  - name: "install nodejs 13.8.0"
+  - name: "install nodejs 24"
     become: yes
-    shell: n 13.8.0
+    shell: n 24
 
   - name: "install pm2"
     become: yes
