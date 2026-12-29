@@ -32,7 +32,7 @@ commands:
 jobs:
   build-frontend:
     docker:
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       - checkout
       - run:
@@ -50,7 +50,7 @@ jobs:
 
   build-backend:
     docker:
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       - checkout
       - run:
@@ -69,7 +69,7 @@ jobs:
   test-frontend:
     docker:
       # Docker image here
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       # Checkout code from git
       - checkout
@@ -87,7 +87,7 @@ jobs:
   test-backend:
     docker:
       # Docker image here
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       # Checkout code from git
       - checkout
@@ -106,7 +106,7 @@ jobs:
   scan-frontend:
     docker:
       # Docker image here
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       # Checkout code from git
       - checkout
@@ -124,7 +124,7 @@ jobs:
   scan-backend:
     docker:
       # Docker image here
-      - image: circleci/node:13.8.0
+      - image: cimg/node:24.11
     steps:
       # Checkout code from git
       - checkout
@@ -223,14 +223,14 @@ jobs:
 
   run-migrations:
     docker:
-      - image: circleci/node:latest
+      - image: cimg/node:24.11
     steps:
       - checkout
       - run:
           name: install awscli
           command: |
             sudo apt-get update
-            sudo apt-get -y install awscli
+            curl -sSf "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscli.zip && unzip -q /tmp/awscli.zip -d /tmp && sudo /tmp/aws/install
       - run:
           name: Run migrations
           command: |
@@ -302,7 +302,7 @@ jobs:
   deploy-backend:
     docker:
       # Docker image here that supports Ansible
-      - image: python:3.7-alpine3.11
+      - image: python:3.14-alpine3.23
     steps:
       - checkout
       - add_ssh_keys:
